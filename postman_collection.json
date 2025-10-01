@@ -1,0 +1,283 @@
+{
+  "info": {
+    "name": "Cloud-Native WebApp API - Aditya Shah",
+    "description": "RESTful API collection for cloud-native web application with user and product management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "userEmail",
+      "value": "shah.aditya@northeastern.edu",
+      "type": "string"
+    },
+    {
+      "key": "userPassword",
+      "value": "SecurePass123!",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/healthz",
+          "host": ["{{baseUrl}}"],
+          "path": ["healthz"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create User Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Aditya\",\n  \"last_name\": \"Shah\",\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/user",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "user"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Current User Information",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{userEmail}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/user/self",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "user", "self"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User Information",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{userEmail}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"AdityaUpdated\",\n  \"last_name\": \"ShahUpdated\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/user/self",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "user", "self"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{userEmail}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cloud Computing Textbook\",\n  \"description\": \"Comprehensive guide to cloud-native application development and deployment strategies\",\n  \"sku\": \"CCT-2024-001\",\n  \"manufacturer\": \"Academic Press International\",\n  \"quantity\": 25\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/product",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "product"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Product by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/product/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "product", "{{productId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Product (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{userEmail}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Advanced Cloud Computing Textbook\",\n  \"quantity\": 30\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/product/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "product", "{{productId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Product (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{userEmail}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantity\": 35\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/product/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "product", "{{productId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{userEmail}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{userPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/product/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "product", "{{productId}}"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
