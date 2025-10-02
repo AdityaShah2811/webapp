@@ -46,11 +46,10 @@ Before building and deploying this application locally, ensure you have the foll
 
 **Run all tests:**
 ```bash
-# If npm test fails due to path issues (Windows with spaces in path):
-.\node_modules\.bin\jest
+npm test
 
-# Or with coverage:
-.\node_modules\.bin\jest --coverage
+# With coverage:
+npm run test:coverage
 ```
 
 **Test Categories:**
@@ -64,9 +63,6 @@ Before building and deploying this application locally, ensure you have the foll
 ```bash
 # Start in development mode with auto-reload
 npm run dev
-
-# Run tests in watch mode
-.\node_modules\.bin\jest --watch
 ```
 
 ### 1. Clone the Repository
