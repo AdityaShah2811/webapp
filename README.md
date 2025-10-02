@@ -18,6 +18,57 @@ Before building and deploying this application locally, ensure you have the foll
 
 ## Build and Deploy Instructions
 
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone git@github.com:AdityaShah2811/webapp.git
+   cd webapp
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env file with your database configuration
+   ```
+
+4. **Start the application**
+   ```bash
+   npm start
+   ```
+
+### Testing
+
+**Run all tests:**
+```bash
+# If npm test fails due to path issues (Windows with spaces in path):
+.\node_modules\.bin\jest
+
+# Or with coverage:
+.\node_modules\.bin\jest --coverage
+```
+
+**Test Categories:**
+- Integration tests for all API endpoints
+- Positive test cases (creation, retrieval, updates)
+- Negative test cases (invalid inputs, auth errors)
+- Edge cases (boundary values, data integrity)
+
+### Development
+
+```bash
+# Start in development mode with auto-reload
+npm run dev
+
+# Run tests in watch mode
+.\node_modules\.bin\jest --watch
+```
+
 ### 1. Clone the Repository
 ```bash
 git clone git@github.com:your-organization/webapp.git
